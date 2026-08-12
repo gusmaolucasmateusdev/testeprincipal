@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>IYFY Academy</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+:root{
+    --bg:#000;
+    --card:#0a0a0a;
+    --border:#1f1f1f;
+    --text:#fff;
+    --text-secondary:#9a9a9a;
+}
+
+body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Inter',sans-serif;
+}
+
+a{
+    text-decoration:none;
+    color:inherit;
+}
+
+/* HEADER */
+
+.header{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:80px;
+    background:#050505;
+    border-bottom:1px solid var(--border);
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:0 8%;
+    z-index:1000;
+}
+
+.logo{
+    font-size:1.8rem;
+    font-weight:900;
+}
+
+.menu{
+    display:flex;
+    gap:25px;
+    list-style:none;
+}
+
+.menu a{
+    color:#aaa;
+    transition:.3s;
+}
+
+.menu a:hover{
+    color:white;
+}
+
+/* HERO */
+
+.hero{
+    padding:180px 8% 100px;
+}
+
+.hero h1{
+    font-size:5rem;
+    font-weight:900;
+    margin-bottom:20px;
+}
+
+.hero p{
+    max-width:700px;
+    color:var(--text-secondary);
+    line-height:1.8;
+    margin-bottom:40px;
+}
+
+.hero-btn{
+    display:inline-block;
+    padding:18px 35px;
+    background:white;
+    color:black;
+    border-radius:50px;
+    font-weight:800;
+    transition:.3s;
+}
+
+.hero-btn:hover{
+    transform:translateY(-3px);
+}
+
+/* SEÇÕES */
+
+.section{
+    padding:0 8%;
+    margin-bottom:80px;
+}
+
+.section h2{
+    margin-bottom:25px;
+    font-size:2rem;
+}
+
+/* CARDS */
+
+.video-row{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:20px;
+}
+
+@media(max-width:1000px){
+.video-row{
+grid-template-columns:repeat(2,1fr);
+}
+}
+
+@media(max-width:700px){
+.video-row{
+grid-template-columns:1fr;
+}
+}
+
+
+.video-card{
+    display:block;
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:25px;
+    overflow:hidden;
+    transition:.3s;
+}
+
+.video-card:hover{
+    transform:translateY(-6px);
+    border-color:#444;
+}
+
+.thumbnail{
+position:relative;
+aspect-ratio:16/9;
+overflow:hidden;
+background:#111;
+}
+
+.thumbnail img{
+width:100%;
+height:100%;
+object-fit:cover;
+display:block;
+transition:.4s;
+}
+
+.video-card:hover .thumbnail img{
+transform:scale(1.05);
+}
+
+
+.play-icon{
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    width:60px;
+    height:60px;
+    border-radius:50%;
+    background:rgba(0,0,0,.7);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:1.8rem;
+}
+
+.video-content{
+    padding:20px;
+}
+
+.video-content h3{
+    margin-bottom:10px;
+    font-size:1rem;
+}
+
+.video-content p{
+    color:var(--text-secondary);
+    font-size:.9rem;
+}
+
+/* CERTIFICADOS */
+
+.certificates{
+    padding:80px 8%;
+    border-top:1px solid var(--border);
+}
+
+.certificates h2{
+    margin-bottom:25px;
+}
+
+.cert-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+    gap:20px;
+}
+
+.cert-card{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:25px;
+    padding:30px;
+}
+
+.cert-card h3{
+    margin-bottom:15px;
+}
+
+.cert-card p{
+    color:var(--text-secondary);
+}
+
+/* RESPONSIVO */
+
+@media(max-width:900px){
+
+    .header{
+        flex-direction:column;
+        height:auto;
+        padding:20px;
+    }
+
+    .menu{
+        flex-wrap:wrap;
+        justify-content:center;
+    }
+
+    .hero{
+        padding-top:150px;
+    }
+
+    .hero h1{
+        font-size:3rem;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header class="header">
+
+    <div class="logo">IYFY Academy</div>
+
+    <nav>
+        <ul class="menu">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="planos.html">Planos</a></li>
+            <li><a href="corridas.html">Corridas</a></li>
+            <li><a href="sobre.html">Sobre</a></li>
+            <li><a href="contato.html">Contato</a></li>
+        </ul>
+    </nav>
+
+</header>
+
+<section class="hero">
+
+    <h1>IYFY Academy</h1>
+
+    <p>
+        Aprenda com especialistas, evolua sua técnica e desenvolva hábitos
+        que transformam corredores comuns em atletas consistentes.
+    </p>
+
+    <a href="#continue" class="hero-btn">
+        Assistir
+    </a>
+
+</section>
+
+<section class="section" id="continue">
+
+    <h2>Continue Assistindo</h2>
+
+    <div class="video-row" id="continueVideos"></div>
+
+</section>
+
+<section class="section">
+
+<h2>Técnica de Corrida</h2>
+
+<div class="video-row" id="tecnicaVideos"></div>
+
+</section>
+
+
+<section class="section">
+
+    <h2>Fortalecimento</h2>
+
+    <div class="video-row" id="fortalecimentoVideos"></div>
+
+</section>
+
+<script>
+
+/*
+Basta trocar os IDs dos vídeos abaixo
+pelos IDs reais do seu canal.
+*/
+
+const continuar = [
+    {
+        id: "r6O5vI0cmAI",
+        titulo: "François D'Haene Takes on the Tor des Géants 2024",
+        info: "12 min"
+    },
+    {
+        id: "Fm_2SVT7LY8",
+        titulo: "Chasing Sub 2: The Journey of Sabastian Sawe’s Historic 1:59:30 Marathon",
+        info: "18 min"
+    },
+    {
+        id: "49EKOgngkf0",
+        titulo: "CORRI, PEDALEI E SOBREVIVI À SEMANA 😂",
+        info: "22 min"
+    }
+];
+
+const tecnica = [
+{
+id: "GuJdHu3BGkI",
+titulo: "Por Dentro do Treinamento",
+info: "Técnica"
+},
+{
+id: "1hy-oP735os",
+titulo: "O QUE ACONTECE QUANDO VOCE CORRE A 2800M DE ALTITUDE.",
+info: "Técnica"
+},
+{
+id: "euOpy884bgQ",
+titulo: "KING OF MOAB",
+info: "Técnica"
+},
+];
+
+
+const fortalecimento = [
+    {
+        id: "l3TRY9gmhA0",
+        titulo: "Eliud Kipchoge World Tour | Road to Porto Alegre, Brazil | part 2",
+        info: "Força"
+    },
+    {
+        id: "_vpty8lX854",
+        titulo: "Alem da Gloria | Lah Fabrini - Ironman Brasil 2025",
+        info: "Força"
+    },
+    {
+        id: "Fm_2SVT7LY8",
+        titulo: "Tornando-me um Ironman | Minha História",
+        info: "Força"
+    }
+];
+
+function renderizarVideos(lista, containerId){
+
+    const container = document.getElementById(containerId);
+
+    lista.forEach(video => {
+
+        container.innerHTML += `
+            <a
+                href="https://www.youtube.com/watch?v=${video.id}"
+                target="_blank"
+                class="video-card"
+            >
+
+                <div class="thumbnail">
+
+                    <img
+                        src="https://img.youtube.com/vi/${video.id}/hqdefault.jpg"
+                        alt="${video.titulo}"
+                    >
+
+                    <div class="play-icon">
+                        ▶
+                    </div>
+
+                </div>
+
+                <div class="video-content">
+
+                    <h3>${video.titulo}</h3>
+
+                    <p>${video.info}</p>
+
+                </div>
+
+            </a>
+        `;
+    });
+}
+
+renderizarVideos(continuar, "continueVideos");
+renderizarVideos(tecnica, "tecnicaVideos");
+renderizarVideos(fortalecimento, "fortalecimentoVideos");
+
+</script>
+
+</body>
+</html>
